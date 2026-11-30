@@ -1,2 +1,3 @@
 /** Public HydraDB infrastructure adapter package boundary. */
-export type { InfraServiceAdapter } from '@ankhorage/contracts/infra';
+export { infraAdapterDescriptor } from './constants/infra.js';
+export { createInfraAdapter } from './features/hydraDbInfrastructure/composition/createInfraAdapter.js';
