@@ -1,2 +1,9 @@
 graph LR
+  module_src_constants_infra_ts["src/constants/infra.ts"]
+  module_src_features_hydraDbInfrastructure_application_createHydraDbWorkload_ts["src/features/hydraDbInfrastructure/application/createHydraDbWorkload.ts"]
+  module_src_features_hydraDbInfrastructure_composition_createInfraAdapter_ts["src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts"]
   module_src_index_ts["src/index.ts"]
+  module_src_infraAdapter_test_ts["src/infraAdapter.test.ts"]
+  module_src_features_hydraDbInfrastructure_composition_createInfraAdapter_ts --> module_src_constants_infra_ts
+  module_src_features_hydraDbInfrastructure_composition_createInfraAdapter_ts --> module_src_features_hydraDbInfrastructure_application_createHydraDbWorkload_ts
+  module_src_infraAdapter_test_ts --> module_src_index_ts

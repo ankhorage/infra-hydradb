@@ -1,7 +1,8 @@
 {
-  "packageName": "@ankhorage/infra-hydradb",
+  "packageName": "Ankhorage HydraDB Infrastructure",
   "packageId": "@ankhorage/infra-hydradb",
   "description": "Runtime-neutral HydraDB graph database infrastructure adapter for provisioning, configuration, and lifecycle management through Ankhorage Infra.",
+  "purpose": "Provide portable HydraDB service workloads through the canonical InfraServiceAdapter boundary without owning compute, runtime, graph persistence, or object storage provisioning.",
   "productDocumentation": null,
   "collaborators": true,
   "donation": {
@@ -17,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.1.0",
+      "value": "v0.2.0",
       "color": "cb3837"
     },
     {
@@ -76,20 +77,532 @@
   ],
   "modules": [
     {
+      "path": "src/constants/infra.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "infraAdapterDescriptor"
+      ]
+    },
+    {
+      "path": "src/features/hydraDbInfrastructure/application/createHydraDbWorkload.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createHydraDbWorkload"
+      ]
+    },
+    {
+      "path": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/infra.ts",
+        "src/features/hydraDbInfrastructure/application/createHydraDbWorkload.ts"
+      ],
+      "exports": [
+        "createInfraAdapter"
+      ]
+    },
+    {
       "path": "src/index.ts",
       "isEntrypoint": true,
       "dependencies": [],
+      "exports": [
+        "createInfraAdapter",
+        "infraAdapterDescriptor"
+      ]
+    },
+    {
+      "path": "src/infraAdapter.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/index.ts"
+      ],
       "exports": []
     }
   ],
-  "exports": [],
+  "exports": [
+    {
+      "name": "createInfraAdapter",
+      "title": null,
+      "description": "Create the runtime-neutral persistent HydraDB infrastructure service adapter.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts",
+      "sourceLocation": {
+        "filePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts",
+        "line": 11,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [
+        {
+          "label": "() => InfraServiceAdapter",
+          "parameters": [],
+          "returnType": "InfraServiceAdapter",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "infraAdapterDescriptor",
+      "title": null,
+      "description": "Canonical Contracts-backed identity used for HydraDB adapter discovery and conformance.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/constants/infra.ts",
+      "sourceLocation": {
+        "filePath": "src/constants/infra.ts",
+        "line": 5,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    }
+  ],
   "components": [],
-  "sourceFunctions": [],
-  "sequenceScenarios": [],
+  "sourceFunctions": [
+    {
+      "name": "createHydraDbWorkload",
+      "description": "Project an explicit HydraDB selection into one persistent local-object-store workload.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hydraDbInfrastructure/application/createHydraDbWorkload.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "createInfraAdapter",
+      "description": "Create the runtime-neutral persistent HydraDB infrastructure service adapter.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateHydraDb",
+      "description": "Verify that the selected graph service is the canonical HydraDB provider.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "name": "createHydraDbSelectionError",
+      "description": "Describe an invalid or missing HydraDB graph service selection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts",
+        "line": 29,
+        "column": 1
+      }
+    },
+    {
+      "name": "createHydraDbDesiredWorkloads",
+      "description": "Return the HydraDB workload only after provider selection has been validated.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts",
+        "line": 42,
+        "column": 1
+      }
+    },
+    {
+      "name": "planHydraDb",
+      "description": "Describe creation only when this exact HydraDB service is absent from the prior ledger.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts",
+        "line": 49,
+        "column": 1
+      }
+    },
+    {
+      "name": "reconcileHydraDb",
+      "description": "Record the service ownership and configured graph endpoint after runtime reconciliation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts",
+        "line": 69,
+        "column": 1
+      }
+    },
+    {
+      "name": "getHydraDbStatus",
+      "description": "Report absence from the ledger or unknown current state without an owned runtime probe.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts",
+        "line": 91,
+        "column": 1
+      }
+    },
+    {
+      "name": "destroyHydraDb",
+      "description": "Reject destruction unless both request and confirmation match the current service scope.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts",
+        "line": 114,
+        "column": 1
+      }
+    },
+    {
+      "name": "createHydraDbOwner",
+      "description": "Create the persistent service owner and its selected runtime workload dependency.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts",
+        "line": 129,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasPreviousOwner",
+      "description": "Match only the exact service owner in the current project and environment ledger.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts",
+        "line": 151,
+        "column": 1
+      }
+    },
+    {
+      "name": "isConfirmed",
+      "description": "Verify that the caller confirmed the exact project and environment being destroyed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts",
+        "line": 163,
+        "column": 1
+      }
+    },
+    {
+      "name": "testDescriptorExport",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/infraAdapter.test.ts",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "name": "testPersistentWorkload",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/infraAdapter.test.ts",
+        "line": 29,
+        "column": 1
+      }
+    },
+    {
+      "name": "testUnknownStatus",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/infraAdapter.test.ts",
+        "line": 53,
+        "column": 1
+      }
+    },
+    {
+      "name": "testInvalidSelectionAndDestroy",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/infraAdapter.test.ts",
+        "line": 75,
+        "column": 1
+      }
+    },
+    {
+      "name": "createContext",
+      "description": "Create a valid portable HydraDB execution context without resolved secrets.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/infraAdapter.test.ts",
+        "line": 92,
+        "column": 1
+      }
+    }
+  ],
+  "sequenceScenarios": [
+    {
+      "kind": "export",
+      "name": "createInfraAdapter",
+      "sourcePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts",
+      "symbolName": "createInfraAdapter",
+      "description": "Create the runtime-neutral persistent HydraDB infrastructure service adapter.",
+      "isReadme": false
+    }
+  ],
   "graphs": {
-    "imports": [],
-    "calls": [],
-    "typeReferences": [],
+    "imports": [
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/constants/infra.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/infraAdapter.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromPath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts",
+        "toPath": "src/constants/infra.ts",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts",
+        "toPath": "src/features/hydraDbInfrastructure/application/createHydraDbWorkload.ts",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts"
+      }
+    ],
+    "calls": [
+      {
+        "fromSymbol": "src/infraAdapter.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/infraAdapter.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "testDescriptorExport",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "testDescriptorExport",
+        "toSymbol": "isInfraAdapterDescriptor",
+        "callExpression": "isInfraAdapterDescriptor",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "testDescriptorExport",
+        "toSymbol": "createInfraAdapter",
+        "callExpression": "createInfraAdapter",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "testPersistentWorkload",
+        "toSymbol": "createContext",
+        "callExpression": "createContext",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "testPersistentWorkload",
+        "toSymbol": "createInfraAdapter",
+        "callExpression": "createInfraAdapter",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "testPersistentWorkload",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "testUnknownStatus",
+        "toSymbol": "createInfraAdapter",
+        "callExpression": "createInfraAdapter",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "testUnknownStatus",
+        "toSymbol": "createContext",
+        "callExpression": "createContext",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "testUnknownStatus",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "testInvalidSelectionAndDestroy",
+        "toSymbol": "createInfraAdapter",
+        "callExpression": "createInfraAdapter",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "testInvalidSelectionAndDestroy",
+        "toSymbol": "createContext",
+        "callExpression": "createContext",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "testInvalidSelectionAndDestroy",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "validateAsync",
+        "toSymbol": "validateHydraDb",
+        "callExpression": "validateHydraDb",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "planAsync",
+        "toSymbol": "planHydraDb",
+        "callExpression": "planHydraDb",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "desiredWorkloadsAsync",
+        "toSymbol": "createHydraDbDesiredWorkloads",
+        "callExpression": "createHydraDbDesiredWorkloads",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "reconcileAsync",
+        "toSymbol": "reconcileHydraDb",
+        "callExpression": "reconcileHydraDb",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "statusAsync",
+        "toSymbol": "getHydraDbStatus",
+        "callExpression": "getHydraDbStatus",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "destroyAsync",
+        "toSymbol": "destroyHydraDb",
+        "callExpression": "destroyHydraDb",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "validateHydraDb",
+        "toSymbol": "createHydraDbSelectionError",
+        "callExpression": "createHydraDbSelectionError",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "createHydraDbDesiredWorkloads",
+        "toSymbol": "validateHydraDb",
+        "callExpression": "validateHydraDb",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "createHydraDbDesiredWorkloads",
+        "toSymbol": "createHydraDbWorkload",
+        "callExpression": "createHydraDbWorkload",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "planHydraDb",
+        "toSymbol": "validateHydraDb",
+        "callExpression": "validateHydraDb",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "planHydraDb",
+        "toSymbol": "createHydraDbOwner",
+        "callExpression": "createHydraDbOwner",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "planHydraDb",
+        "toSymbol": "hasPreviousOwner",
+        "callExpression": "hasPreviousOwner",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "reconcileHydraDb",
+        "toSymbol": "createHydraDbSelectionError",
+        "callExpression": "createHydraDbSelectionError",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "reconcileHydraDb",
+        "toSymbol": "createHydraDbOwner",
+        "callExpression": "createHydraDbOwner",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "getHydraDbStatus",
+        "toSymbol": "validateHydraDb",
+        "callExpression": "validateHydraDb",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "getHydraDbStatus",
+        "toSymbol": "createHydraDbOwner",
+        "callExpression": "createHydraDbOwner",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "getHydraDbStatus",
+        "toSymbol": "hasPreviousOwner",
+        "callExpression": "hasPreviousOwner",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "destroyHydraDb",
+        "toSymbol": "isConfirmed",
+        "callExpression": "isConfirmed",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts"
+      }
+    ],
+    "typeReferences": [
+      {
+        "fromSymbol": "createInfraAdapter",
+        "toType": "InfraServiceAdapter",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts"
+      }
+    ],
     "componentComposition": []
   }
 }

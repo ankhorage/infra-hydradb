@@ -1,1 +1,53 @@
-[]
+[
+  {
+    "name": "createInfraAdapter",
+    "title": null,
+    "description": "Create the runtime-neutral persistent HydraDB infrastructure service adapter.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts",
+    "sourceLocation": {
+      "filePath": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts",
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "() => InfraServiceAdapter",
+        "parameters": [],
+        "returnType": "InfraServiceAdapter",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "infraAdapterDescriptor",
+    "title": null,
+    "description": "Canonical Contracts-backed identity used for HydraDB adapter discovery and conformance.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/constants/infra.ts",
+    "sourceLocation": {
+      "filePath": "src/constants/infra.ts",
+      "line": 5,
+      "column": 14
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  }
+]
