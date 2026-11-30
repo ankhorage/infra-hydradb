@@ -22,6 +22,7 @@ describe('HydraDB infrastructure adapter', () => {
 
 function testDescriptorExport(): void {
   expect(infraAdapterDescriptor).toEqual(INFRA_ADAPTER_CATALOG.hydradb);
+  expect(infraAdapterDescriptor.package).toBe('@ankhorage/infra-hydradb');
   expect(isInfraAdapterDescriptor(infraAdapterDescriptor)).toBe(true);
   expect(createInfraAdapter().descriptor).toBe(infraAdapterDescriptor);
 }
