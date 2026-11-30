@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "kind": "infrastructure",
   "title": "Ankhorage HydraDB Infrastructure",
   "summary": "Runtime-neutral HydraDB graph database infrastructure adapter for provisioning, configuration, and lifecycle management through Ankhorage Infra.",
   "purpose": "Provide portable HydraDB service workloads through the canonical InfraServiceAdapter boundary without owning compute, runtime, graph persistence, or object storage provisioning."
