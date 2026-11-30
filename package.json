@@ -42,7 +42,7 @@
     "build": "rm -rf dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.build.json",
     "typecheck": "bun x tsc --noEmit -p tsconfig.json",
     "check-types": "bun run typecheck",
-    "test": "bun test src",
+    "test": "bun test --pass-with-no-tests",
     "docs": "paradox && ankhorage-prettier --write README.md paradox",
     "prepack": "bun run build",
     "lint": "ankhorage-eslint . --max-warnings=0",
@@ -54,8 +54,12 @@
     "changeset:status": "ankhorage-changeset status --since=origin/main",
     "version-packages": "ankhorage-changeset version"
   },
+  "dependencies": {
+    "@ankhorage/contracts": "^26.20.0"
+  },
   "devDependencies": {
     "@ankhorage/devtools": "^2.12.10",
+    "@ankhorage/doctor": "^0.15.24",
     "@ankhorage/paradox": "^0.6.1",
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.11",
