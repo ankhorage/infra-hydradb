@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/infra-hydradb",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Runtime-neutral HydraDB graph database infrastructure adapter for provisioning, configuration, and lifecycle management through Ankhorage Infra.",
   "keywords": [
     "ankhorage",

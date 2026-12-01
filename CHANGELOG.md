@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+### Patch Changes
+
+- 2699ae1: update packages
+
 ## 0.2.0
 
 ### Minor Changes
