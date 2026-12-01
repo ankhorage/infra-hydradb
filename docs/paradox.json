@@ -72,25 +72,19 @@
   "exampleCount": 0,
   "findings": [],
   "config": null,
-  "entrypoints": [
-    "src/index.ts"
-  ],
+  "entrypoints": ["src/index.ts"],
   "modules": [
     {
       "path": "src/constants/infra.ts",
       "isEntrypoint": false,
       "dependencies": [],
-      "exports": [
-        "infraAdapterDescriptor"
-      ]
+      "exports": ["infraAdapterDescriptor"]
     },
     {
       "path": "src/features/hydraDbInfrastructure/application/createHydraDbWorkload.ts",
       "isEntrypoint": false,
       "dependencies": [],
-      "exports": [
-        "createHydraDbWorkload"
-      ]
+      "exports": ["createHydraDbWorkload"]
     },
     {
       "path": "src/features/hydraDbInfrastructure/composition/createInfraAdapter.ts",
@@ -99,25 +93,18 @@
         "src/constants/infra.ts",
         "src/features/hydraDbInfrastructure/application/createHydraDbWorkload.ts"
       ],
-      "exports": [
-        "createInfraAdapter"
-      ]
+      "exports": ["createInfraAdapter"]
     },
     {
       "path": "src/index.ts",
       "isEntrypoint": true,
       "dependencies": [],
-      "exports": [
-        "createInfraAdapter",
-        "infraAdapterDescriptor"
-      ]
+      "exports": ["createInfraAdapter", "infraAdapterDescriptor"]
     },
     {
       "path": "src/infraAdapter.test.ts",
       "isEntrypoint": false,
-      "dependencies": [
-        "src/index.ts"
-      ],
+      "dependencies": ["src/index.ts"],
       "exports": []
     }
   ],
@@ -136,9 +123,7 @@
         "line": 11,
         "column": 1
       },
-      "exportPaths": [
-        "src/index.ts"
-      ],
+      "exportPaths": ["src/index.ts"],
       "relatedSymbols": [],
       "signatures": [
         {
@@ -165,9 +150,7 @@
         "line": 5,
         "column": 14
       },
-      "exportPaths": [
-        "src/index.ts"
-      ],
+      "exportPaths": ["src/index.ts"],
       "relatedSymbols": [],
       "signatures": [],
       "members": [],

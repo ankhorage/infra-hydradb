@@ -6,7 +6,15 @@
 
 Package: `@ankhorage/infra-hydradb`
 
+Title: Ankhorage HydraDB Infrastructure
+
 Runtime-neutral HydraDB graph database infrastructure adapter for provisioning, configuration, and lifecycle management through Ankhorage Infra.
+
+Purpose: Provide portable HydraDB service workloads through the canonical InfraServiceAdapter boundary without owning compute, runtime, graph persistence, or object storage provisioning.
+
+## Scope and boundaries
+
+No additional scope or architecture facts are declared.
 
 ## Task authority and scope
 
